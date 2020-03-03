@@ -35,6 +35,19 @@ Calling this function will release the CPU from the WAIT state. The InputByte an
 
 ### ResetCPU()
 
+As it name indicates calling this function will reset the Z80 CPU.
+
+### NMI()
+
+Calling this function will raise a non-maskable interrupt on the Z80 CPU. Usually a NMI would be used to enable the ROM but it's not necessary to call it sepparatedly as one of the ROM functions already does that, you should call it only in case that it's for a different purpose than enabling a ROM.
+
+### INT()
+
+Calling this function will raise an interrupt on the Z80 CPU.
+
+
+
+
 ## List of peripheral functions
 
 * static inline void EnablePeripheral();
