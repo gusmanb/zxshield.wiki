@@ -4,4 +4,4 @@ The ZXShield allows you to interface to the "slow" Arduino, so you must keep in 
 
 Also, you should not use simultaneously the ROM and the peripheral mode. You can create a device that has both, it works, but do not call the peripheral from inside the ROM program, the arduino will choke with so many interrupts and the result will be unexpected.
 
-As a final consideration you should know that the ZXShield uses many of the Aruino IO's, it's required in order to achieve a reasonable speed. In the hardware project folder you can find a file named "PIN MAPPING.txt" where all the pins are described.
+As a final consideration you should know that the ZXShield uses many of the Aruino IO's, it's required in order to achieve a reasonable speed. In the hardware project folder you can find a file named "PINOUT MAPPING.txt" where all the pins are described.
