@@ -53,6 +53,10 @@ Calling this function will raise an interrupt on the Z80 CPU.
 * static inline void EnablePeripheral();
 * static inline void DisablePeripheral();
 
+### EnablePeripheral()
+
+Calling this function will enable the CPU trap and the interrupt handler for the peripheral requests to the ports 241, 243, 245 and 247.
+
 ## List of ROM functions
 
 static inline void EnableROM();
