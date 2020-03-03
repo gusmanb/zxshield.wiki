@@ -5,9 +5,3 @@ If you plan to implement anything without the framework I would recommend to do 
 
 The framework is divided in three major parts: the ZXShield class, the ZXPeripheral class and the ZXROM class.
 
-The ZXShield is the static class that controls the shield's operation. Also it includes an instance of the ZXPeripheral and ZXROM classes ready to use.
-
-The ZXPeripheral is the class that it's used to implement a peripheral and holds the register system
-
-# ON WORK
-
