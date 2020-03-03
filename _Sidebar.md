@@ -3,3 +3,5 @@
 * [**The ROM mode**](https://github.com/gusmanb/zxshield/wiki/The-ROM-mode)
 * [**Additional functions**](https://github.com/gusmanb/zxshield/wiki/Additional-functions)
 * [**Considerations**](https://github.com/gusmanb/zxshield/wiki/Considerations)
+* [**The framework**](https://github.com/gusmanb/zxshield/wiki/The-framework)
+* [**The ZXShield class**](https://github.com/gusmanb/zxshield/wiki/The-ZXShield-class)
