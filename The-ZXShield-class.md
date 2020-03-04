@@ -57,9 +57,24 @@ Calling this function will raise an interrupt on the Z80 CPU.
 
 Calling this function will enable the CPU trap and the interrupt handler for the peripheral requests to the ports 241, 243, 245 and 247.
 
+### DisablePeripheral()
+
+Calling this function disables the CPU trap and the interrupt handler for the peripheral requests.
+
 ## List of ROM functions
 
-static inline void EnableROM();
-static inline void EnableROMWithNMI();
-static inline void DisableROM();
+* static inline void EnableROM();
+* static inline void EnableROMWithNMI();
+* static inline void DisableROM();
 
+### EnableROM()
+
+Calling this function will enable the CPU trap and the interrupt handler for the memory requests to the addresses between 0 and 16383.
+
+### EnableROMWithNMI()
+
+Like EnableRom() this function enables the CPU trap and interrupt handler for the memory requests, but also rises an NMI simultaneously guaranteeing that no call to the older rom could be done.
+
+### DisableROM()
+
+Calling this function disables the CPU trap and the interrupt handler for the memory requests.
