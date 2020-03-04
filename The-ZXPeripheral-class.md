@@ -1,4 +1,4 @@
-# The ZXPeripheral class*
+# The ZXPeripheral class
 
 This class is the responsible of handling IO requests. Usually peripherals act as integrated IC's when they have complex functions, and the ZXPeripheral mimics this behavior.
 Usually an IC with complex functions has a set of registers and by manipulating them you access to it's functionalities. That's what the ZXPeripheral class does.
@@ -67,6 +67,12 @@ The available callbacks are these:
 * BeginSizeWrite, asynchronous, raised when the spectrum begins to change a register's size. Only available for stream registers.
 * EndSizeWrite, asynchronous, raised when the spectrum finishes changing a register's size. Only available for stream registers.
 
+All the callbacks are optional parameters so you only need to specify the ones you want. Per example, if you want to attach the BeginRegisterWrite you would write something like this:
+
+```
+    ZXShield::Peripheral.CreateRegister(0, BYTE_R, true, true, NULL, NULL, RegisterRead);
+```
+
 As many of the callbacks are asynchronous overlapping opperations may happen, to avoid this you have two options:
 
 1. Disable interrupts inside the callback
@@ -74,3 +80,7 @@ As many of the callbacks are asynchronous overlapping opperations may happen, to
 2. Lock the register
    * The ZXPeripheral incorporates a lock system, you can lock a register up to 255 times, this has the advantage that will not retain the Z80.
    * While a register is locked reading it's size or properties will return 0xFA.
+
+### Manipulating registers
+
+In order to manipulate registers the ZXShield incorporates 
