@@ -15,7 +15,7 @@ Each register can be manipulated from the ZXShield and the speccy, to manipulate
 
 * Port 241, control port.
    * Writing to this port enables a register
-   * Reading from this port returns the enabled register characteristics
+   * Reading from this port returns the enabled register's properties
    * If no register is enabled reading from it will return 0xFF
 
 * Port 243, size port
@@ -32,6 +32,14 @@ Each register can be manipulated from the ZXShield and the speccy, to manipulate
    * Reading or writing to this register will raise the corresponding callbacks if set
    * If no read callback is associated reading from it will return an undefined value
    * Using the application port does not require the usage of any register
+
+### Register properties
+
+When the spectrum reads from the port 241 the ZXShield will return a byte with the enabled register's properties. This byte has this flag mapping:
+
+* Bit 0-1, register type (0 = byte, 1 = integer, 2 = stream)
+* Bit 2, read permission, if true the spectrum can read from this register
+* Bit 3, write permission, if true the spectrum can write and change the register's size
 
 ### Creating a register
 
@@ -97,5 +105,7 @@ Once you have a reference you can use the available functions to manipulate it:
 * SetXXXValue: changes the register's value. XXX is the register type (Byte, Int, Stream).
 * GetXXXValue: retrieves the register's value. XXX is the register type (Byte, Int, Stream).
 * GetStreamLength: retrieves a stream register's size.
+* LockRegister: Increments the register's lock count.
+* UnlockRegister: Decrements the register's lock count.
 
 There is no intrinsic function to set a stream register's length because writing it's value will change it's size.
