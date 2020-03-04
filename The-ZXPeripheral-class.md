@@ -3,6 +3,8 @@
 This class is the responsible of handling IO requests. Usually peripherals act as integrated IC's when they have complex functions, and the ZXPeripheral mimics this behavior.
 Usually an IC with complex functions has a set of registers and by manipulating them you access to it's functionalities. That's what the ZXPeripheral class does.
 
+## The register system
+
 The register system comprehends four register types: byte, integer and stream.
 
 * A byte register is the most basic one and can hold a single byte. 
@@ -30,3 +32,45 @@ Each register can be manipulated from the ZXShield and the speccy, to manipulate
    * Reading or writing to this register will raise the corresponding callbacks if set
    * If no read callback is associated reading from it will return an undefined value
    * Using the application port does not require the usage of any register
+
+### Creating a register
+
+To create a register you must call the `CreateRegister` function from the instanced ZXPeripheral class.
+```
+    ZXShield::Peripheral.CreateRegister(...);
+```
+
+The most basic register is one that has no callbacks, it only holds data that can be read/writen from the spectrum and/or the ZXShield.
+
+To create a register of this type you must at least provide:
+
+* RegNumber, this is the number that you will use to access it
+* Type, it can be `BYTE_R`, `INT_R` or `STREAM_R`
+* AllowRead, if true the spectrum side can read this register
+* AllowWrite, if true the spectrum side can write this register
+
+When a register holds more than one byte internally holds a displacement pointer. This pointer is reset when the spectrum enables the register or writes the register's size, and increments automatically when a read/write operation is executed on it. Trying to read beyond the register's size will return 0xFF.
+
+As you can see this is a simple form of storage, nothing else, to achieve the real functionality of a complex IC we will need to attach the register's callbacks specifying them when calling `CreateRegister`. 
+
+There are two types of callbacks from the perspective of the spectrum, synchronous and asynchronous. Synchronous callbacks will retain the spectrum CPU until it has been processed, on the other side asynchronous callbacks will not retain the CPU.
+
+The available callbacks are these:
+
+* ActivateRegister, asynchronous, raised when the spectrum enables a register.
+* BeginRegisterRead, synchronous, raised when the spectrum tries to read the first byte of a register.
+* EndRegisterRead, asynchronous, raised when the spectrum reads the last byte of a register.
+* BeginRegisterWrite, asynchronous, raised when the spectrum tries to write the first byte of a register.
+* EndRegisterWrite, asynchronous, raised when the spectrum writes the last byte of a register.
+* BeginSizeRead, synchronous, raised when the spectrum tries to read a register's size. Only available for stream registers.
+* EndSizeRead, asynchronous, raised when the spectrum finishes reading a register's size. Only available for stream registers.
+* BeginSizeWrite, asynchronous, raised when the spectrum begins to change a register's size. Only available for stream registers.
+* EndSizeWrite, asynchronous, raised when the spectrum finishes changing a register's size. Only available for stream registers.
+
+As many of the callbacks are asynchronous overlapping opperations may happen, to avoid this you have two options:
+
+1. Disable interrupts inside the callback
+   * This will retain the CPU if the spectrum does another request to the ZXShield until the interrupts are re-enabled.
+2. Lock the register
+   * The ZXPeripheral incorporates a lock system, you can lock a register up to 255 times, this has the advantage that will not retain the Z80.
+   * While a register is locked reading it's size or properties will return 0xFA.
