@@ -51,6 +51,8 @@ To create a register of this type you must at least provide:
 
 When a register holds more than one byte internally holds a displacement pointer. This pointer is reset when the spectrum enables the register or writes the register's size, and increments automatically when a read/write operation is executed on it. Trying to read beyond the register's size will return 0xFF.
 
+### Register callbacks
+
 As you can see this is a simple form of storage, nothing else, to achieve the real functionality of a complex IC we will need to attach the register's callbacks specifying them when calling `CreateRegister`. 
 
 There are two types of callbacks from the perspective of the spectrum, synchronous and asynchronous. Synchronous callbacks will retain the spectrum CPU until it has been processed, on the other side asynchronous callbacks will not retain the CPU.
