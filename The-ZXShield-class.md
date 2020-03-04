@@ -78,3 +78,19 @@ Like EnableRom() this function enables the CPU trap and interrupt handler for th
 ### DisableROM()
 
 Calling this function disables the CPU trap and the interrupt handler for the memory requests.
+
+## Initialization example
+
+```
+// the setup function runs once when you press reset or power the board
+void setup() 
+{
+    //Initialize the shield
+    ZXShield::Initialize();
+
+    {...} //Confgure it as needed
+
+    //Reset the CPU
+    ZXShield::ResetCPU();
+}
+```
