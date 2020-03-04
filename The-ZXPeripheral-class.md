@@ -141,9 +141,16 @@ The ReadRequest is synchronous while the WriteRequest is asynchronous.
 * `typedef struct _STREAM_REGISTER {...} STREAM_REGISTER, *PSTREAM_REGISTER;`
    * This structure holds the value, size and callbacks of a stream register.
 
-### The ZXPeripheral class functions
+## The ZXPeripheral class
 
-* CreateRegister. Function that creates a new register in the peripheral.
+### Fields
+
+* ReadRequest, IOREAD_CALLBACK, holds the read callback for the application port requests
+* WriteRequest, IOWRITE_CALLBACK, holds the write callback for the application port requests
+
+### Functions
+
+* CreateRegister. Creates a new register in the peripheral.
    * Parameter RegNumber, byte, specifies the register number
    * Parameter Type, byte, specifies the register type (BYTE_R, INT_R or STREAM_R)
    * Parameter AllowRead, boolean, specifies if the register can be read by the spectrum
@@ -157,3 +164,23 @@ The ReadRequest is synchronous while the WriteRequest is asynchronous.
    * Parameter BeginSizeWrite, REGISTER_CALLBACK, optional, assigns the BeginSizeWrite callback
    * Parameter EndSizeRead, REGISTER_CALLBACK, optional, assigns the EndSizeRead callback
    * Parameter EndSizeWrite, REGISTER_CALLBACK, optional, assigns the EndSizeWrite callback
+   * Return value, type PREGISTER, returns a pointer to the new register
+* GetRegister. Retrieves an existing register from the peripheral
+   * Parameter RegNumber, byte, specifies the register number
+   * Return value, type PREGISTER, returns a pointer to the specified register if exists, else NULL
+* DeleteRegister. Deletes a register from the peripheral
+   * Parameter RegNumber, byte, specifies the register number
+* DataReady. Internal usage for the ZXShield
+* SetByteValue. Changes a byte register's value
+   * Parameter Register, type PREGISTER, pointer to the register to modify
+   * Parameter Value, type byte, value to assign to the register
+* SetIntValue. Changes an integer register's value
+   * Parameter Register, type PREGISTER, pointer to the register to modify
+   * Parameter Value, type long, value to assign to the register
+* SetStreamValue. Changes a stream register's value and size
+   * Parameter Register, type PREGISTER, pointer to the register to modify
+   * Parameter Value, type const char *, pointer to a const char buffer with the value to assign
+   * Parameter Length, type byte, specifies the number of bytes to copy from the buffer
+* SetStreamValue. Changes a stream register's value and size
+   * Parameter Register, type PREGISTER, pointer to the register to modify
+   * Parameter Value, type const char *, pointer to a null terminated const char buffer with the value to assign
