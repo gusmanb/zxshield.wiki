@@ -148,7 +148,7 @@ The ReadRequest is synchronous while the WriteRequest is asynchronous.
 * ReadRequest, IOREAD_CALLBACK, holds the read callback for the application port requests
 * WriteRequest, IOWRITE_CALLBACK, holds the write callback for the application port requests
 
-### Functions
+### Instance functions
 
 * CreateRegister. Creates a new register in the peripheral.
    * Parameter RegNumber, byte, specifies the register number
@@ -171,6 +171,9 @@ The ReadRequest is synchronous while the WriteRequest is asynchronous.
 * DeleteRegister. Deletes a register from the peripheral
    * Parameter RegNumber, byte, specifies the register number
 * DataReady. Internal usage for the ZXShield
+
+### Static functions
+
 * SetByteValue. Changes a byte register's value
    * Parameter Register, type PREGISTER, pointer to the register to modify
    * Parameter Value, type byte, value to assign to the register
@@ -184,3 +187,20 @@ The ReadRequest is synchronous while the WriteRequest is asynchronous.
 * SetStreamValue. Changes a stream register's value and size
    * Parameter Register, type PREGISTER, pointer to the register to modify
    * Parameter Value, type const char *, pointer to a null terminated const char buffer with the value to assign
+* GetByteValue. Retrieves a byte register's value
+   * Parameter Register, type PREGISTER, pointer to the register to read
+   * Return value, type byte, the register's value
+* GetIntValue. Retrieves an integer register's value
+   * Parameter Register, type PREGISTER, pointer to the register to read
+   * Return value, type long, the register's value
+* GetStreamValue. Retrieves a stream register's value
+   * Parameter Register, type PREGISTER, pointer to the register to read
+   * Parameter Target, buffer where to copy the register's value. It must have enough space (max. 64 bytes)
+   * Return value, type int, the number of bytes copied
+* GetStreamLength. Retrieves a stream register's size
+   * Parameter Register, type PREGISTER, pointer to the register to get it's size
+   * Return value, type int, the register's size
+* LockRegister. Increments the lock count for the specified register
+   * Parameter Register, type PREGISTER, pointer to the register lock
+* UnlockRegister. Decrements the lock count for the specified register
+   * Parameter Register, type PREGISTER, pointer to the register to unlock
