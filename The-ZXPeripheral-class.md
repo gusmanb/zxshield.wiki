@@ -78,9 +78,22 @@ As many of the callbacks are asynchronous overlapping opperations may happen, to
 1. Disable interrupts inside the callback
    * This will retain the CPU if the spectrum does another request to the ZXShield until the interrupts are re-enabled.
 2. Lock the register
-   * The ZXPeripheral incorporates a lock system, you can lock a register up to 255 times, this has the advantage that will not retain the Z80.
+   * The ZXPeripheral incorporates a lock system, you can lock a register up to 255 times, this has the advantage that will not retain the CPU.
    * While a register is locked reading it's size or properties will return 0xFA.
 
 ### Manipulating registers
 
-In order to manipulate registers the ZXShield incorporates 
+In order to manipulate registers the ZXShield incorporates various functions to achieve it. Also, you can manipulate the registers inside a callback or on your program's flow.
+
+If you want to manipulate the register inside a callback the callback will provide you a pointer to the related register, if you want to manipulate it outside a callback of form a callback of a differente register you must retrieve it from the peripheral through it's number:
+```
+   PREGISTER reg = ZXShield::Peripheral.GetRegister(RegNumber);
+```
+
+Once you have a reference you can use the available functions to manipulate it:
+
+* SetXXXValue: changes the register's value. XXX is the register type (Byte, Int, Stream).
+* GetXXXValue: retrieves the register's value. XXX is the register type (Byte, Int, Stream).
+* GetStreamLength: retrieves a stream register's size.
+
+There is no intrinsic function to set a stream register's length because writing it's value will change it's size.
