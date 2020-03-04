@@ -6,3 +6,4 @@
 * [**The framework**](https://github.com/gusmanb/zxshield/wiki/The-framework)
 * [**The ZXShield class**](https://github.com/gusmanb/zxshield/wiki/The-ZXShield-class)
 * [**The ZXPeripheral class**](https://github.com/gusmanb/zxshield/wiki/The-ZXPeripheral-class)
+* [**The ZXROM class**](https://github.com/gusmanb/zxshield/wiki/The-ZXROM-Class)
