@@ -5,7 +5,7 @@ Usually an IC with complex functions has a set of registers and by manipulating 
 
 ## The register system
 
-The register system comprehends four register types: byte, integer and stream.
+The register system can handle up to 32 registers and these can be of three different types: byte, integer and stream.
 
 * A byte register is the most basic one and can hold a single byte. 
 * An integer register holds four bytes that represent a 32 bit signed integer in little endian mode. 
@@ -109,3 +109,51 @@ Once you have a reference you can use the available functions to manipulate it:
 * UnlockRegister: Decrements the register's lock count.
 
 There is no intrinsic function to set a stream register's length because writing it's value will change it's size.
+
+## Application callbacks
+
+The ZXPeripheral class also have two callback fields available to the application: `ReadRequest` and `WriteRequest`
+If you want to handle the port 247 then you should attach these callbacks and handle manually these requests.
+
+The ReadRequest is synchronous while the WriteRequest is asynchronous.
+
+## ZXPeripheral types
+
+### Callbacks
+
+* `typedef void (*REGISTER_CALLBACK)(PREGISTER Register)`
+   * This is the type of callback used by the regular register callbacks.
+* `typedef byte (*IOREAD_CALLBACK)()`
+   * This is the type of callback used to handle read operations in the application port.
+* `typedef void (*IOWRITE_CALLBACK)(byte Value)`
+   * This is the type of callback used to handle write operations in the application port.
+
+### Structures
+
+* `typedef struct _REGISTER {...} REGISTER, *PREGISTER;`
+   * This structure is the base for any register.
+* `typedef struct _BYTE_REGISTER {...} BYTE_REGISTER, *PBYTE_REGISTER;`
+   * This structure holds the value and callbacks of a byte register.
+* `typedef struct _INT_REGISTER {...} INT_REGISTER, *PINT_REGISTER;`
+   * This structure holds the value and callbacks of an integer register.
+* `typedef struct _INT_REGISTER {...} INT_REGISTER, *PINT_REGISTER;`
+   * This structure holds the value and callbacks of an integer register.
+* `typedef struct _STREAM_REGISTER {...} STREAM_REGISTER, *PSTREAM_REGISTER;`
+   * This structure holds the value, size and callbacks of a stream register.
+
+### The ZXPeripheral class functions
+
+* CreateRegister. Function that creates a new register in the peripheral.
+   * Parameter RegNumber, byte, specifies the register number
+   * Parameter Type, byte, specifies the register type (BYTE_R, INT_R or STREAM_R)
+   * Parameter AllowRead, boolean, specifies if the register can be read by the spectrum
+   * Parameter AllowWrite, boolean, specifies if the register can be writen by the spectrum
+   * Parameter ActivateRegister, REGISTER_CALLBACK, optional, assigns the ActivateRegister callback
+   * Parameter BeginRegisterRead, REGISTER_CALLBACK, optional, assigns the BeginRegisterRead callback
+   * Parameter BeginRegisterWrite, REGISTER_CALLBACK, optional, assigns the BeginRegisterWrite callback
+   * Parameter EndRegisterRead, REGISTER_CALLBACK, optional, assigns the EndRegisterRead callback
+   * Parameter EndRegisterWrite, REGISTER_CALLBACK, optional, assigns the EndRegisterWrite callback
+   * Parameter BeginSizeRead, REGISTER_CALLBACK, optional, assigns the BeginSizeRead callback
+   * Parameter BeginSizeWrite, REGISTER_CALLBACK, optional, assigns the BeginSizeWrite callback
+   * Parameter EndSizeRead, REGISTER_CALLBACK, optional, assigns the EndSizeRead callback
+   * Parameter EndSizeWrite, REGISTER_CALLBACK, optional, assigns the EndSizeWrite callback
