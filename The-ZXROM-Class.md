@@ -140,4 +140,64 @@ But here we have a problem, what if we want to return to the old ROM once we hav
 
 ```
 
-Easy, right? Now our program will be executed when the user presses the button and the original ROM will be restored when our program has finished.
+Easy, right? Now our program will be executed when the user presses the button and the original ROM will be restored when our program has finished. Have in mind the executed program will be responsible of handling all the register and stack status and it should retore them when it ends it's execution.
+
+Ok, but now, how can we easily read and write data to that virtual RAM and effectively exchange data between the Arduino and the spectrum?
+
+Let's suppose this fragment of assembler program:
+
+```
+.org #0000
+
+byteVar:
+.db #00
+wordVar:
+.dw #0000
+bufferVar:
+.ds 32
+
+...
+
+exitAddress:
+RETN
+
+```
+
+We can see we have a byte var at address 0x0000, a word var at address 0x0001 and a 32 byte buffer at 0x0003. If we want to use it in a really simple way we can declare three volatile pointers and set those to point to the correspondent addresses in the virtual RAM array:
+
+```
+
+//Declarations
+volatile byte* volatile byteVar;
+volatile word* volatile wordVar;
+volatile char* volatile bufferVar;
+
+void setup()
+{
+
+    //...
+    byteVar = &virtualRAM[0];
+    wordVar = &virtualRAM[1];
+    bufferVar = &virtualRAM[3];
+}
+
+```
+
+Note the "volatile xxx volatile", we are telling the compiler the pointer can change in any moment inside an interrupt _and the value where this pointer points may also change inside an interrupt_.
+Well, now we can use these pointers as they were regular values:
+
+```
+void loop()
+{
+    //After button handling...
+    if(*byteVar == 1)
+    {
+        *wordVar = strlen(bufferVar);
+        *byteVar = 0;
+    }
+}
+```
+
+Do you see what whe have done? If our assembler program loads an string in the buffer and sets the byteVar to one, the Arduino will compute the string's size and signal the assembler program once it has finished setting byteVar to 0.
+
+This is extremely potent, in this case we're just measuring a string length, but.. what if instead of that the assembler program stored many operands for square roots per example? We could use our Arduino as a coprocessor, the spectrum loads the data, notifies to the Arduino it's ready, the Z80 continues running doing whatever he needs to do and after it finishes reads back from the buffer all the results, nice, heh?
