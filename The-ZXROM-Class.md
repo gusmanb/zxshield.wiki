@@ -201,3 +201,20 @@ void loop()
 Do you see what whe have done? If our assembler program loads an string in the buffer and sets the byteVar to one, the Arduino will compute the string's size and signal the assembler program once it has finished setting byteVar to 0.
 
 This is extremely potent, in this case we're just measuring a string length, but.. what if instead of that the assembler program stored many operands for square roots per example? We could use our Arduino as a coprocessor, the spectrum loads the data, notifies to the Arduino it's ready, the Z80 continues running doing whatever he needs to do and after it finishes reads back from the buffer all the results, nice, heh?
+
+## ZXROM types
+
+### Callbacks
+
+* typedef void (*ROM_HANDLER)(unsigned int Address, byte Operation)
+   * This is the type of callback used by the custom ROM handler
+
+## The ZXROM class
+
+### Instance functions
+
+* SetROM. Assigns the ROM data.
+   * Parameter ROMData, const PROGMEM byte*, pointer to the ROM data.
+* SetROMHandler. Assigns the custom ROM callback.
+   * Parameter Handler, ROM_HANDLER, callback for custom ROM requests
+* DataReady. Internal usage for the ZXShield
