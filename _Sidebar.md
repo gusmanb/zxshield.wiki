@@ -8,3 +8,4 @@
 * [**The ZXPeripheral class**](https://github.com/gusmanb/zxshield/wiki/The-ZXPeripheral-class)
 * [**The ZXROM class**](https://github.com/gusmanb/zxshield/wiki/The-ZXROM-Class)
 * [**Examples**](https://github.com/gusmanb/zxshield/wiki/Examples)
+* [**The MIDI example**](https://github.com/gusmanb/zxshield/wiki/The-MIDI-example)
