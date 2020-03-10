@@ -146,7 +146,7 @@ This will play the note A on the channel 0, will activate the group zero and wil
 
 The syntax for the streams is this (all XX params must be specified, per example MXX can be M01, M12, etc):
 
-* 1-5: note duration, stablishes the note duration. Persistent.
+* 1-5: note duration, stablishes the note duration. Persistent. 1 = 1/4b, 2 = 2/4b, 3 = 1b, 4 = 2b, 5 = 4b
 * a-g: play a note on the current octave.
 * A-G: play a note one octave higher than the current.
 * .: Silence
@@ -158,3 +158,8 @@ The syntax for the streams is this (all XX params must be specified, per example
 * PXXX: change current channel/group patch
 * VXXX: change current channel/group volume
 * @XXYYY: execute the controller XX with the value YYY over the current channel/group
+* TXXX: change the tempo (expressed in BPMs)
+* >XXX: change note on velocity
+* <XXX: change note off velocity
+* nXYZZO...ZZO: create a group, check the groups explanation for more info.
+* R: resets the device but keeps it in mode 1.
