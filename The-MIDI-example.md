@@ -76,19 +76,19 @@ In mode 1 the command registers are 16 stream registers that can hold up to 64 b
 
 A pseudo-code for a game would look like this:
 
-   Set-up level
-   Preload 16 registers
-   Start level
-   ....
-   Main loop
-   ...
-      On each second
-        Check if next register is empty
-        If empty fill register and increment next register ID
-        If next register ID == 16 then next registerID = 0
-     End
-   ...
-   End loop
+    Set-up level
+    Preload 16 registers
+    Start level
+    ....
+    Main loop
+    ...
+       On each second
+         Check if next register is empty
+         If empty fill register and increment next register ID
+         If next register ID == 16 then next registerID = 0
+       End
+    ...
+    End loop
 
 You must enter full commands on the registers, never split a multi-byte command between two or more registers. In order to achieve this you can resize the registers' sizes and match your needs.
 
@@ -140,7 +140,7 @@ To continue the parsing all the channels in a group must be in idle state, per e
 
     M00aN0b
 
-this will play the note A on the channel 0, will activate the group zero and will pause until the channel 0 is idle as it's part of the group zero.
+This will play the note A on the channel 0, will activate the group zero and will pause until the channel 0 is idle as it's part of the group zero.
 
 ### Mode 0 syntax
 
