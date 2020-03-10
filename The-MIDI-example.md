@@ -159,7 +159,7 @@ The syntax for the streams is this (all XX params must be specified, per example
 * VXXX: change current channel/group volume
 * @XXYYY: execute the controller XX with the value YYY over the current channel/group
 * TXXX: change the tempo (expressed in BPMs)
-* >XXX: change note on velocity
-* <XXX: change note off velocity
+* &lt;XXX: change note on velocity
+* &gt;XXX: change note off velocity
 * nXYZZO...ZZO: create a group, check the groups explanation for more info.
 * R: resets the device but keeps it in mode 1.
