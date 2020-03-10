@@ -26,11 +26,13 @@ The MIDI device is implemented as a peripheral using the register system.
 * R18      : Mode 1 last error
 * R19      : Mode 1 current register
 
-### The modes
+## The modes
 
 The MIDI device exposes two modes, being it controller through R16.
 
 Before doing anything you must choose a device mode, this will change the register configurations and reset the device.
+
+### Mode 0
 
 In mode 0 the command registers will be fixed to 4 bytes length and each one will be able to hold a MIDI command. The MIDI device will process asynchronously these commands and the operation does not guarantee the sequentiality of execution (not FIFO).
 
@@ -67,3 +69,65 @@ Available commands:
 * CMD14, OtherController, Param1 = controller ID, Param2 = controller value
 * CMD15, Volume, byte0 = 0x0F, byte1 = volume left, byte2 = volume right, byte3 = 0x00, expressed in db's (check the VS1503b datasheet for more info)
 * CMD16, EarSpace control, byte0 = 0x10, byte1 = on/off(0/1), byte2 = 0x00, byte3 = 0x00 (check the VS1503b datasheet for more info)
+
+### Mode 1
+
+In mode 1 the command registers are 16 stream registers that can hold up to 64 bytes. The MIDI device will process sequentially each one of these and will stop when it finds an empty one until it has been filled. You can fill the 16 registers without waiting for these to be consumed, in this way you can precharge these buffers and consume the less posible CPU for audio processing. When a buffer is filled the device will lock it until it has been consumed so you can check it's length to verify if you can write to it.
+
+A pseudo-code for a game would look like this:
+
+   Set-up level
+   Preload 16 registers
+   Start level
+   ....
+   Main loop
+   ...
+      On each second
+        Check if next register is empty
+        If empty fill register and increment next register ID
+        If next register ID == 16 then next registerID = 0
+     End
+   ...
+   End loop
+
+You must enter full commands on the registers, never split a multi-byte command between two or more registers. In order to achieve this you can resize the registers' sizes and match your needs.
+
+The device will try to execute as many as possible commands in parallel only pausing the processing when a channel is found to be busy. Only NoteOn commands put a channel in busy state and will return automatically to idle after the note period has taken place.
+
+Per example, look at this sequence:
+
+    M00aM01AM02#aM00bM01BM02#b
+
+There are two commands in it: play note and change channel. MXX is the change channel command and (a-gA-G) command are "NoteOn" commands.
+
+What will execute the device and why? 
+First it will find that it must change to channel 0, then play the note "a" on the current channel. As the channel isn't doing nothing it will start the note and continue parsing. 
+Then the same is found for channel 1 and channel 2, none of them are busy so the parser continues, but after that we find again channel 0, in this moment the parser will find that channel 0 is busy and will stop parsing.
+All the executions take place in a beat quarter's, so the parser will execute the three note messages and will pause until the next beat quarter begins, it decrements each channel's note duration and when it reaches to 0 beat quarters left the channel is placed in idle mode.When this happensthe parser will continue and process the last three notes (as all the three chanels will be idle).
+
+### Channel groups
+
+You already have seen the "MXX" command which enables a channel to execute commands over it. This is perfect for puntual changes, but... what if you have a group of instruments that will play always along using the same partiture or shifted one octave?
+Well, for this case you can use channel groups. Let's see an example.
+
+   M00P040M01P041M02P008
+   n0200001+
+   n1300-01002+
+   N0abcN1def
+
+### Mode 0 syntax
+
+The syntax for the streams is this (all XX params must be specified, per example MXX can be M01, M12, etc):
+
+* 1-5: note duration, stablishes the note duration. Persistent.
+* a-g: play a note on the current octave.
+* A-G: play a note one octave higher than the current.
+* .: Silence
+* #: next played note will sharp. Transient.
+* $: next note will be flat. Transient.
+* MXX: change current channel to channel XX and enter single mode
+* NX: change current group to group X and enter group mode
+* OX: change current octave (0-9)
+* PXXX: change current channel/group patch
+* VXXX: change current channel/group volume
+* @XXYYY: execute the controller XX with the value YYY over the current channel/group
