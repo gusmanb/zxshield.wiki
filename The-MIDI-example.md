@@ -163,3 +163,20 @@ The syntax for the streams is this (all XX params must be specified, per example
 * &gt;XXX: change note off velocity
 * nXYZZO...ZZO: create a group, check the groups explanation for more info.
 * R: resets the device but keeps it in mode 1.
+
+## The MIDI player
+
+In the example I have included a very basic editor for the mode 1 written in ZX Basic.
+
+Anything that you enter will be stored as a buffer except for specific commands:
+
+* reset: resets the device and places it in mode 1
+* delete: deletes the last stored buffer
+* edit (n) (buf): replaces the buffer (n) with (buf)
+* erase: completely erases the current buffers
+* cursor (n): changes the buffer cursor to the buffer (n)
+* list: shows all the stored buffers
+* sample: loads a sample song (the blue danube) on the buffers
+* play: plays the stored buffers
+
+The player allows up to 128 buffers (0 to 127) to be set, so your max song length will be 8Kb long (!!!)
