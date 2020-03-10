@@ -110,10 +110,37 @@ All the executions take place in a beat quarter's, so the parser will execute th
 You already have seen the "MXX" command which enables a channel to execute commands over it. This is perfect for puntual changes, but... what if you have a group of instruments that will play always along using the same partiture or shifted one octave?
 Well, for this case you can use channel groups. Let's see an example.
 
-   M00P040M01P041M02P008
-   n0200001+
-   n1300-01002+
-   N0abcN1def
+    M00P040M01P041M02P008
+    n0200001+
+    n1300-01002+
+    N0abcN1def
+
+On the first line we can see a new command, PXXX, this command changes the patch (instrument) on the current active channel or group. In this case it's configuring the channel 0 as violin, channel 1 as viola and channel 2 as glokenspiel.
+
+Next comes the first group define: nXYZZO...ZZO
+X is the group number we're defining, 0 to 9, you can create up to 10 groups.
+Y is the number of channels this group has, it can go from 1 to 9.
+ZZO is the configuration of each channel, being ZZ the channel number and O the octave offset (0, + or -)
+
+    n0200001+
+
+So, this group is using channel 0 (violin) on the current octave and channel 1 (viola) one octave higher.
+
+    n1300-01002+
+
+The next group uses the three channels, violin one octave lower, viola on current octave and glokenspiel one octave higher.
+
+And finally we play some notes
+
+    N0abcN1def
+
+First group zero is activated and notes a, b and c will be played sequentially on the violin and viola, and when they finish the group 1 is activated and notes d, e, f will be played sequentially on the violin, viola and glokenspiel.
+
+To continue the parsing all the channels in a group must be in idle state, per example: 
+
+    M00aN0b
+
+this will play the note A on the channel 0, will activate the group zero and will pause until the channel 0 is idle as it's part of the group zero.
 
 ### Mode 0 syntax
 
